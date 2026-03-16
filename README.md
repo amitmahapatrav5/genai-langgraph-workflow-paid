@@ -11,28 +11,6 @@ This project demonstrates how to build and deploy a custom LangGraph workflow in
 
 ## Tech Stack
 
-Here's **Section 2: Tech Stack**:
-
----
-
-**Original:**
-
-| Layer | Technology |
-|---|---|
-| LLM Inference | Ollama (`gpt-oss:120b-cloud`) |
-| Workflow Orchestration | LangGraph |
-| Observability | LangSmith |
-| Database | PostgreSQL 15 |
-| Cache / Queue | Redis |
-| Frontend | agent-chat-ui (Next.js) |
-| Containerization | Docker |
-| Container Orchestration | Docker Compose |
-| Package Manager | uv |
-
----
-
-**Rephrased:**
-
 | Layer | Technology | Notes |
 |---|---|---|
 | LLM Inference | Ollama (`gpt-oss:120b-cloud`) | Cloud-hosted inference via Ollama API |
@@ -47,6 +25,8 @@ Here's **Section 2: Tech Stack**:
 | Package Manager | `uv` | Fast Python dependency management |
 
 ## Structure
+
+The project follows a straightforward structure. The core business logic — the LangGraph workflow — lives inside `src/my_agent/agent.py`. Everything else at the root level is infrastructure and configuration.
 
 ```
 genai-langgraph-workflow-paid/
@@ -187,7 +167,7 @@ docker run --name chatbot-postgres \
   -d postgres:15-trixie
 ```
 
----
+
 
 #### Redis
 
@@ -205,7 +185,7 @@ docker run --name chatbot-redis \
   -d redis:trixie
 ```
 
----
+
 
 #### Backend (Agent Server)
 
@@ -239,7 +219,7 @@ docker run -d \
 
 The Agent Server will be available at `http://localhost:8123`.
 
----
+
 
 #### Frontend (Agent Chat UI)
 
@@ -265,7 +245,6 @@ The Chat UI will be available at `http://localhost:3000`.
 
 
 ## Running With Docker Compose
-### Running With Docker Compose
 
 Docker Compose is the **recommended approach** for running the full stack. It orchestrates all four services — Postgres, Redis, the LangGraph Agent Server, and the Agent Chat UI — in a single workflow, handling networking and dependencies between services automatically.
 
