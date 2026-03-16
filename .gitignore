@@ -1,0 +1,28 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# Secret Keys 
+.env
+
+# Logs
+*.log
+
+# In memory Checkpoints
+.langgraph_api
+
+# Test files
+test.py
+
+# Code
+code.md
+
+# OS files
+.DS_Store

@@ -1,0 +1,10 @@
+FROM node:20
+
+WORKDIR /app
+RUN corepack enable
+RUN git clone https://github.com/langchain-ai/agent-chat-ui.git .
+RUN pnpm install --frozen-lockfile
+RUN pnpm build  # Build optimized production bundle
+
+EXPOSE 3000
+CMD ["pnpm", "start"]
